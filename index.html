@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shriyanshu Dash - Founder of Aeroris AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+    <svg style="display: none">
+        <filter id="glass-distortion" x="-50%" y="-50%" width="200%" height="200%" filterUnits="objectBoundingBox">
+            <feTurbulence type="fractalNoise" baseFrequency="0.001 0.005" numOctaves="1" seed="17"
+                result="turbulence" />
+            <feComponentTransfer in="turbulence" result="mapped">
+                <feFuncR type="gamma" amplitude="1" exponent="10" offset="0.5" />
+                <feFuncG type="gamma" amplitude="0" exponent="1" offset="0" />
+                <feFuncB type="gamma" amplitude="0" exponent="1" offset="0.5" />
+            </feComponentTransfer>
+            <feGaussianBlur in="turbulence" stdDeviation="3" result="softMap" />
+            <feSpecularLighting in="softMap" surfaceScale="5" specularConstant="1" specularExponent="100"
+                lightingColor="white" result="specLight">
+                <fePointLight x="-200" y="-200" z="300" />
+            </feSpecularLighting>
+            <feComposite in="specLight" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="litImage" />
+            <feDisplacementMap in="SourceGraphic" in2="softMap" scale="200" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+    </svg>
+    <canvas id="particles-bg"></canvas>
+
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero glass-profile-card">
+            <!-- Background effects -->
+            <div class="glass-orb-back"></div>
+            <div class="glass-glow-text">
+                <i class="ri-flashlight-fill"></i> Currently High on Creativity
+            </div>
+
+            <div class="glass-card-content premium-glass">
+                <div class="glass-header">
+                    <div class="glass-status">
+                        <span class="status-dot animate-pulse-status bg-lime-500"></span>
+                        <span class="status-text">Available for work</span>
+                    </div>
+                    <div class="glass-time">
+                        <i class="ri-time-line"></i>
+                        <span id="local-time" class="tabular-nums">--:--</span>
+                    </div>
+                </div>
+
+                <div class="image-gen-container">
+                    <span class="image-gen-status" id="profile-gen-status">Getting started.</span>
+                    <div class="profile-wrapper relative-container overflow-visible" id="profile-container">
+                        <div class="hover-gradient-bg" id="hover-gradient-bg"></div>
+                        <div class="hover-gradient-inner"></div>
+                        <img src="profile.jpg" alt="Shriyanshu Dash" class="profile-img relative z-10">
+                        <div class="image-gen-mask pointer-events-none" id="profile-gen-mask" style="z-index: 20;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-title-area">
+                    <div id="commits-grid-name" class="commits-grid-wrapper"></div>
+                    <h2 class="title">Founder of Aeroris AI</h2>
+                    <p class="tagline">"Building scalable AI automation systems for modern businesses."</p>
+                </div>
+
+                <div class="glass-actions single-action">
+                    <button id="copy-email-btn" class="glass-btn w-full justify-center">
+                        <i class="ri-file-copy-line"></i> <span id="copy-btn-text">Copy Email</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Highlight Section -->
+        <section class="featured-section">
+            <a href="https://calendly.com/aeroris-ai/lets-decode-your-business?month=2026-03" target="_blank" class="featured-card premium-glass">
+                <div class="featured-content">
+                    <div class="featured-header">
+                        <i class="ri-robot-2-line featured-icon"></i>
+                        <span class="featured-badge">Featured</span>
+                    </div>
+                    <h3>AI Automation Systems</h3>
+                    <p>Helping businesses automate workflows and scale faster with intelligent AI systems.</p>
+                </div>
+                <i class="ri-arrow-right-line arrow"></i>
+            </a>
+        </section>
+
+        <!-- Primary Links -->
+        <section class="links-section">
+            <a href="https://aeroris.com/" target="_blank" class="link-card premium-glass primary-card">
+                <span class="link-card-glow"></span>
+                <div class="link-icon">
+                    <img src="logo.png" alt="Aeroris Logo" style="width: 26px; height: 26px; object-fit: contain;">
+                </div>
+                <div class="link-content">
+                    <h3>Visit Aeroris AI Website</h3>
+                    <p>Discover our enterprise solutions</p>
+                </div>
+                <i class="ri-arrow-right-line arrow"></i>
+            </a>
+
+            <a href="https://calendly.com/aeroris-ai/lets-decode-your-business?month=2026-03" target="_blank" class="link-card premium-glass">
+                <span class="link-card-glow"></span>
+                <i class="ri-calendar-check-line link-icon"></i>
+                <div class="link-content">
+                    <h3>Book an AI Consultation</h3>
+                    <p>Schedule a 1-on-1 strategy call</p>
+                </div>
+                <i class="ri-arrow-right-line arrow"></i>
+            </a>
+
+            <a href="https://www.instagram.com/ai_with_shriyanshu?igsh=Zm82N2U3YjJrb2xv" target="_blank" class="link-card premium-glass">
+                <span class="link-card-glow"></span>
+                <i class="ri-lightbulb-flash-line link-icon"></i>
+                <div class="link-content">
+                    <h3>Explore AI Automation Insights</h3>
+                    <p>Read my latest articles & thoughts</p>
+                </div>
+                <i class="ri-arrow-right-line arrow"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/contactshriyanshudash/" target="_blank" class="link-card premium-glass">
+                <span class="link-card-glow"></span>
+                <i class="ri-flask-line link-icon"></i>
+                <div class="link-content">
+                    <h3>My Projects & Experiments</h3>
+                    <p>See what I'm building</p>
+                </div>
+                <i class="ri-arrow-right-line arrow"></i>
+            </a>
+
+            <a href="https://chat.whatsapp.com/DfuQr1GSVxZ8fRrFNCnfLB?mode=gi_t" target="_blank" class="link-card premium-glass">
+                <span class="link-card-glow"></span>
+                <i class="ri-tools-line link-icon"></i>
+                <div class="link-content">
+                    <h3>Tools & Resources</h3>
+                    <p>Curated AI tech stack</p>
+                </div>
+                <i class="ri-arrow-right-line arrow"></i>
+            </a>
+        </section>
+
+        <!-- Social Links Section -->
+        <section class="social-section">
+            <a href="https://www.instagram.com/aeroris.ai/" target="_blank" class="social-icon premium-glass"><i class="ri-instagram-line"></i></a>
+            <a href="https://www.youtube.com/@Capital.Dynasty" target="_blank" class="social-icon premium-glass"><i class="ri-youtube-line"></i></a>
+            <a href="https://github.com/Shriyanshu-dash" target="_blank" class="social-icon premium-glass"><i class="ri-github-fill"></i></a>
+            <a href="https://x.com/Shriyanshu_Dash" target="_blank" class="social-icon premium-glass"><i class="ri-twitter-x-line"></i></a>
+        </section>
+
+        <footer class="minimal-footer">
+            <p>Built by Shriyanshu Dash</p>
+            <p>Founder of Aeroris AI</p>
+        </footer>
+    </main>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
